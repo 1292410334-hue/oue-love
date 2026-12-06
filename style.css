@@ -201,6 +201,7 @@ body {
 .modal-body .progress-bar { height: 10px; background: #120e1c; border: 2px solid var(--border); margin: 12px 0; }
 .modal-body .progress-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--violet), var(--mint)); }
 .modal-foot { padding: 0 18px 18px; text-align: right; }
+.modal-foot[hidden] { display: none; }
 .pixel-btn { border: 2px solid var(--pink); background: var(--pink); color: #fff; padding: 10px 22px; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 0.8rem; box-shadow: 0 4px 0 #8a2a4a; }
 .pixel-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a2a4a; }
 
@@ -424,6 +425,61 @@ body {
   .mode-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .mode-card { padding: 10px 4px; }
   .mode-desc { font-size: 0.56rem; }
+}
+
+/* ===== 故事模式 ===== */
+.story-btn { border-color: rgba(255,209,102,0.7); color: var(--gold); }
+.chapter-list { display: grid; gap: 8px; margin-top: 12px; }
+.chapter-card {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px;
+  width: 100%; padding: 12px; text-align: left; font-family: inherit; color: var(--text);
+  background: var(--panel-light); border: 2px solid var(--border); cursor: pointer;
+  transition: transform .1s, border-color .2s, background .2s;
+}
+.chapter-card:hover:not(:disabled) { transform: translateX(4px); border-color: var(--gold); background: rgba(255,209,102,0.08); }
+.chapter-card:disabled { opacity: 0.45; cursor: not-allowed; }
+.chapter-card.active { border-color: var(--pink); background: rgba(255,92,138,0.1); box-shadow: 0 0 18px rgba(255,92,138,0.2); }
+.chapter-card.done { border-color: rgba(94,234,212,0.5); }
+.chapter-icon { font-size: 1.3rem; text-align: center; }
+.chapter-title { font-size: 0.8rem; }
+.chapter-status { font-size: 0.62rem; color: var(--gold); }
+.chapter-room { text-align: center; margin-top: 12px; font-size: 0.75rem; color: var(--violet); }
+
+.story-scene { text-align: center; }
+.story-stage {
+  display: flex; align-items: center; gap: 14px; min-height: 120px;
+  padding: 16px; margin-bottom: 14px; text-align: left;
+  background: linear-gradient(135deg, rgba(167,139,250,0.1), rgba(255,92,138,0.06));
+  border: 2px solid var(--border);
+}
+.story-avatar {
+  width: 56px; height: 56px; flex: none; display: grid; place-items: center;
+  font-size: 1.8rem; border: 2px solid var(--pink); background: #2e2342;
+}
+.story-avatar.her { border-color: var(--gold); }
+.story-bubble { flex: 1; }
+.story-bubble strong { font-size: 0.78rem; color: var(--pink-soft); }
+.story-avatar.her + .story-bubble strong { color: var(--gold); }
+.story-bubble p { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.7; }
+.story-progress { display: flex; justify-content: center; gap: 6px; margin: 10px 0 16px; }
+.story-progress span { width: 18px; height: 5px; background: var(--border); }
+.story-progress span.on { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+.story-dialog { display: grid; gap: 10px; }
+.story-line { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-left: 3px solid var(--pink); background: rgba(255,255,255,0.03); }
+.story-line .story-who { flex: none; font-size: 0.7rem; color: var(--pink-soft); min-width: 36px; }
+.story-line .story-who.her { color: var(--gold); }
+.story-line p { margin: 0; font-size: 0.8rem; }
+.story-choices { display: grid; gap: 8px; margin-top: 16px; }
+.story-choices .pixel-btn { font-size: 0.78rem; }
+.story-final { text-align: center; }
+.story-ending { text-align: center; }
+
+@media (max-width: 600px) {
+  .story-stage { gap: 8px; padding: 12px; }
+  .story-avatar { width: 44px; height: 44px; font-size: 1.4rem; }
+  .story-bubble p { font-size: 0.8rem; }
+  .chapter-card { padding: 10px 8px; gap: 6px; }
+  .chapter-title { font-size: 0.72rem; }
 }
 .gift-btn { border-color: rgba(255,209,102,0.6); }
 .love-btn { border-color: rgba(255,92,138,0.7); }
