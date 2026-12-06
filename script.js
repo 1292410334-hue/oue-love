@@ -547,6 +547,7 @@ const handlers = {
 function interact(id) {
   markFound(id);
   if (window.Quest) window.Quest.notify(id);
+  window.dispatchEvent(new CustomEvent('story-progress', { detail: id }));
   if (handlers[id]) handlers[id]();
   else openModal({ title: zoneNames[id] || '彩蛋', body: '<p>这里的故事，以后慢慢补上。</p>' });
 }
