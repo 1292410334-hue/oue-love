@@ -97,11 +97,13 @@ function playFoundJingle() {
 
 // ===== 弹窗 =====
 const modal = $('#modal');
-function openModal({ badge = '✦', eyebrow = 'SECRET FOUND', title, body }) {
+function openModal({ badge = '✦', eyebrow = 'SECRET FOUND', title, body, foot = true }) {
   $('#modal-badge').textContent = badge;
   $('#modal-eyebrow').textContent = eyebrow;
   $('#modal-title').textContent = title;
   $('#modal-body').innerHTML = body;
+  const footEl = modal.querySelector('.modal-foot');
+  if (footEl) footEl.hidden = foot === false;
   modal.hidden = false;
   playFoundJingle();
 }
