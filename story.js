@@ -231,8 +231,7 @@
   window.LoveStory = { openMenu, openChapter, onQuestFound, chapters: CHAPTERS, state: S };
 
   // 接到现有彩蛋系统：任何互动都可能推进当前章节。
-  const originalInteract = window.interact;
-  window.addEventListener('zone-interact', event => {
+  window.addEventListener('story-progress', event => {
     setTimeout(() => onQuestFound(event.detail), 150);
   });
 
